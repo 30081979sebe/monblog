@@ -1,0 +1,28 @@
+{% extends "layouts/base.twig" %}
+
+{# 
+  On suppose que tu as la même configuration 
+  de variables CSS et classes (post-card, etc.) que dans index et about 
+  -> body sombre, .hero-section, .btn-outline-cyan, .search-input, etc.
+#}
+
+{% block contact_hero_section %}{% endblock %}
+
+{% block main_class %}my-5{% endblock %}
+
+{% block content %}
+  <div class="container py-4">
+    <div class="row">
+    
+      <!-- Formulaire -->
+      <div class="col-lg-6 col-md-12 mb-4">
+        {% include "layouts/contact_form.twig" %}
+      </div>
+
+      <!-- Coordonnées -->
+      <div class="col-lg-6 col-md-12">
+        {% include "layouts/contact_infos.twig" %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "layouts/base.twig" %}
+
+{% block main_class %}my-5{% endblock %}
+
+{% block content %}
+<section class="text-center">
+    <h2>{{mission_title}}</h2>
+    <p class="text-light ">{{ mission_paragraphe }}</p>
+    <div class="row mt-4">
+        {% for stat in stats %}
+        <div class="col-md-4 mb-4">
+            <div class="stats-box {{ stat.color }}">
+                <i class="{{ stat.icon }}"></i>
+                <h3>{{ stat.value }}</h3>
+                <p>{{ stat.label }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!--Contenaire Staff -->
+    <div class="row mt-4">
+    <h2>{{Staff_title}}</h2>
+    <p class="text-light ">{{ Staff_subtitle }}</p>
+    </div>
+</section>
+{% endblock %}
+

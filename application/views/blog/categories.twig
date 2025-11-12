@@ -1,0 +1,25 @@
+{% extends "layouts/base.twig" %}
+
+
+{% block title %}Catégories - Agora{% endblock %}
+
+{# Hero section #}
+
+{% block main_class %}py-4{% endblock %}
+
+{% block content %}
+<section class="container">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <h2 class="mb-0">Catégories</h2>
+    <div class="ms-auto" style="min-width: 260px;">
+      <input id="category-filter" type="text" class="form-control cat-filter" placeholder="Filtrer les catégories...">
+    </div>
+  </div>
+
+  <div class="row g-4" id="categories-grid"></div>
+
+  <div id="empty-state" class="text-center my-5" style="display:none;">
+    <p class="text-muted">Aucune catégorie ne correspond à votre recherche.</p>
+  </div>
+</section>
+{% endblock %}

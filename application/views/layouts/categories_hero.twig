@@ -1,0 +1,12 @@
+﻿{% if hero_title is defined %}
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center text-center">
+      <div class="col-md-8 offset-md-2">
+        <h1 class="display-4">{{ hero_title }}</h1>
+        <p class="lead">{{ hero_subtitle|default('Nous sommes à votre écoute.') }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

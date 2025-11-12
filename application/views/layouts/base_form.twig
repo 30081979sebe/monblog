@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Agora{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- CSS Globaux -->
+  <link href="{{ base_url() }}/assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ base_url() }}/assets/css/bootstrap-icons.css" rel="stylesheet">
+  <link href="{{ base_url() }}/assets/css/quill.snow.css" rel="stylesheet">
+  <link href="{{ base_url() }}/assets/css/main.css" rel="stylesheet">
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-dark text-light">
+
+  <main class="container py-5">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- JS -->
+  <script>const base_url = "{{ base_url() }}";</script>
+  <script src="{{ base_url() }}/assets/js/jquery.min.js"></script>
+  <script src="{{ base_url() }}/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ base_url() }}/assets/js/quill.min.js"></script>
+  <script src="{{ base_url() }}/assets/js/main.js"></script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

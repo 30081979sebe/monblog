@@ -1,0 +1,8 @@
+{% extends "layout/base.twig" %}
+
+{% block main_class %}py-4{% endblock %}  {# Ici, on change la classe du main uniquement pour cette page #}
+
+{% block content %}
+    <h1>Bienvenue sur Agora !</h1>
+    <p>Explorez les dernières tendances en technologie et innovation.</p>
+{% endblock %}

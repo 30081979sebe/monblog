@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Agora{% endblock %}</title>
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="{{ base_url() }}/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ base_url() }}/assets/css/bootstrap-icons.css">
+
+    <!-- Feuille de style principale -->
+    <link rel="stylesheet" href="{{ base_url() }}/assets/css/main.css">
+
+
+
+    <!-- Quill -->
+    <link rel="stylesheet" href="{{ base_url() }}/assets/css/quill.snow.css">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Navbar -->
+    {% include 'layouts/navbar.twig' %}
+
+    <!-- Hero-Section-->
+    {% include 'layouts/hero.twig' %}
+
+    <!-- Contenu Principal -->
+    <main class="container {% block main_class %}my-5{% endblock %}">
+    {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    {% include 'layouts/footer.twig' %}
+
+    <!-- Définir base_url en JavaScript -->
+    <script>
+        const base_url = "{{ base_url() }}";
+    </script>
+
+        <!-- Scripts -->
+    <script src="{{ base_url() }}/assets/js/jquery.min.js"></script>
+    <script src="{{ base_url() }}/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ base_url() }}/assets/js/quill.min.js"></script>
+    <script src="{{ base_url() }}/assets/js/quill-emoji.min.js"></script>
+    <script src="{{ base_url() }}/assets/js/highlight.min.js"></script>
+    <script src="{{ base_url() }}/assets/js/main.js"></script>
+
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

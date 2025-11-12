@@ -1,0 +1,367 @@
+
+/* Définition des couleurs globales */
+:root {
+  --primary-color: #1E3A5F;
+  --secondary-color: #1565C0;
+  --primary-dark: #0A192F;
+  --primary-light: #112240;
+  --accent-cyan: #64FFDA;
+  --accent-blue: #57CBFF;
+  --text-light: #E6F1FF;
+  --text-gray: #8892B0;
+  --text-dark :#0A192F;
+  --bg-box-primary:#2563EB ;
+  --bg-box-scondary:#374151 ;
+  --bg-box-success: #10B981;
+  --preview-glassy-bg: rgba(255, 255, 255, 0.1);
+  --preview-border: rgba(255, 255, 255, 0.05);
+  --heart-color: #ff5a5f; 
+
+  }
+
+    /* Définition du format global */
+    html, body {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    main {
+      flex: 1;
+    }
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--primary-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+
+    /* Css du layout Navbar */
+    .navbar { 
+      background: var(--primary-dark);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px -10px rgba(2, 12, 27, 0.7);
+      padding: 1rem 0;
+    }
+
+    .nav-link {
+      color: var(--text-light) !important;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      transition: all 0.3s ease;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .nav-link:hover {
+      background: rgba(100, 255, 218, 0.1);
+      transform: translateY(-2px);
+      color: var(--accent-blue) !important;
+    }
+
+    /* Css du layout Footer */
+    .footer {
+      background: rgba(10, 25, 47, 0.95);
+      color: var(--text-gray);
+      padding: 3rem 0;
+      border-top: 1px solid rgba(100, 255, 218, 0.1);
+    }
+
+    .footer-title {
+      color: var(--accent-blue);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-link {
+      color: var(--text-gray);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-link:hover {
+      color: var(--accent-blue);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+      text-align: center;
+    }
+    .footer-social a {
+      color: var(--text-light);
+      font-size: 24px;
+      margin: 0 10px;
+      transition: color 0.3s ease;
+    }
+    .footer-social a:hover {
+      color: var(--secondary-color);
+    }
+
+    .social-icon {
+      width: 2rem;
+      height: 2rem;
+      fill: var(--text-gray);
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      fill: var(--accent-cyan);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid #64ffda1a;
+    }
+
+    .hero-section {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                  url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      color: var(--text-light);
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .search-input {
+      border: 2px solid var(--accent-blue);
+      border-radius: 2rem;
+      padding: 0.8rem 1.5rem;
+      font-size: 1.1rem;
+      background: rgba(17, 34, 64, 0.8);
+      color: var(--text-light);
+    }
+
+    .card.post {
+      background: var(--primary-light);
+      border-radius: 1rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid var(--accent-blue);
+    }
+
+    .card.post:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -15px rgba(2, 12, 27, 0.7);
+    }
+
+    .badge {
+      font-size: 0.9rem;
+      padding: 0.5rem 1rem;
+      border-radius: 1rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      font-family: 'Orbitron', sans-serif;
+    }
+    .post-title {
+      color: var(--text-light);
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .post-excerpt {
+      color: var(--text-gray);
+    }
+    .badge.quantum { background:var(--accent-blue); color: var(--primary-dark); }
+
+    .user-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--secondary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light);
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .user-menu {
+      position: absolute;
+      right: 0;
+      background: var(--text-light);;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+      display: none;
+      width: 200px;
+      padding: 10px;
+    }
+    .user-menu a {
+      display: block;
+      padding: 10px;
+      text-decoration: none;
+      color: black;
+    }
+    .user-menu a:hover {
+      background: #f5f5f5;
+    }
+
+    .btn-outline-cyan {
+      border: 2px solid var(--accent-blue);
+      color: var(--accent-blue);
+      padding: 0.8rem 1.5rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .btn-outline-cyan:hover {
+      background: rgba(100, 255, 218, 0.1);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    .btn-custom{
+      color: var(--text-light);
+    }
+
+
+    .bi-calendar{
+      color: var(--text-light);
+    }
+    .bi-person-circle{
+      color: var(--text-light);
+    }
+    
+    .stats-box {
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      color: var(--text-light);
+      transition: transform 0.3s ease;
+    }
+    .stats-box:hover {
+        transform: scale(1.05);
+    }
+
+    .icon-large {
+      font-size: 2.5rem; /* Ajuste selon besoin */
+    }
+
+    .post-card {
+      background: var(--primary-light); /* si c’est un bleu sombre */
+      border: 1px solid var(--accent-blue);
+    }
+    .card-body {
+      color: var(--text-light);
+    }
+    /* Image placeholder */
+    .article-thumb {
+      width: 180px;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Suppression de bordure bleue */
+    .category-article-box {
+      border: none !important;
+    }
+
+    /* Texte à l'intérieur */
+    .post-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-light);
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .post-excerpt {
+      font-size: 0.95rem;
+      color: var(--text-gray);
+    }
+
+    /* Article preview */
+   .article-preview {
+    position: absolute;
+    top: 10px;
+    left: 100%;
+    margin-left: 20px;
+    z-index: 9999;
+    display: none;
+    width: 320px;
+    max-width: 90vw;
+    padding: 1rem;
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    background: rgba(17, 34, 64, 0.85);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    color: var(--text-light);
+  }
+
+    /* Textes preview */
+    .article-preview-content h5 {
+      color: var(--accent-cyan);
+      font-family: 'Orbitron', sans-serif;
+    }
+    .article-preview-content .text-preview {
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+    .article-preview-content .stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+    }
+    .article-preview-content .stats i {
+      color: var(--heart-color);
+    }
+    .article-preview-content .stats span {
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+    .category-description {
+      color: var(--text-gray); /* ou var(--text-light) pour plus de contraste */
+    }
+
+    /* === Création d'article === */
+    .editor-wrapper {
+        max-width: 900px;
+        margin: 0 auto;
+        background: var(--primary-light);
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        padding: 2rem;
+        color: var(--text-light);
+    }
+    .form-label {
+        font-weight: bold;
+        color: var(--text-light);
+    }
+    .form-control, .form-select {
+        background-color: #0a192f;
+        color: var(--text-light);
+        border: 1px solid var(--accent-blue);
+    }
+    .form-control:focus, .form-select:focus {
+        box-shadow: 0 0 0 0.2rem rgba(100,255,218,0.25);
+    }
+    .quill-editor {
+        height: 300px;
+        background-color: white;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+    }
+    #cover_preview {
+        max-width: 150px;
+        display: none;
+        border-radius: 8px;
+        margin-top: 1rem;
+    }
+
+
+
+
+ 
+    

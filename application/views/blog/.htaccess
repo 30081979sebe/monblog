@@ -1,0 +1,26 @@
+<IfModule mod_rewrite.c>
+
+# Active la réécriture d'URL
+RewriteEngine On
+RewriteBase /
+
+# Autoriser l'accès direct aux fichiers dans /assets/
+RewriteCond %{REQUEST_URI} ^/assets/ [NC]
+RewriteRule .* - [L]
+
+# Forcer HTTPS si la connexion est en HTTP
+RewriteCond %{HTTPS} =off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Empêcher l'accès direct à index.php
+RewriteRule ^index\.php$ - [L]
+
+# Rediriger tout sauf les fichiers et dossiers existants vers index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php/$1 [L]
+
+# Corriger les problèmes d'authentification API si besoin
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+</IfModule>
