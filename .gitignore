@@ -1,32 +1,63 @@
-.DS_Store
+# ================================
+# MonBlog (Agora) - .gitignore
+# CodeIgniter 3 + WAMP + SSL local
+# ================================
 
+# --- Système & OS ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# --- Environnement & configuration sensible ---
+.env
+application/config/database.php
+
+# --- Cache & logs CodeIgniter ---
 application/cache/*
 !application/cache/index.html
 
 application/logs/*
 !application/logs/index.html
 
+# --- Fichiers protégés ---
 !application/*/.htaccess
 
+# --- Vendor (Composer) ---
+/vendor/
+
+# --- Sessions & uploads (si utilisés) ---
+writable/*
+!writable/index.html
+
+# --- Tests internes / mocks CI ---
 composer.lock
 tests/mocks/database/ci_test.sqlite
+/tests/tests/
+/tests/results/
 
+# --- User Guide CI ---
 user_guide_src/build/*
 user_guide_src/cilexer/build/*
 user_guide_src/cilexer/dist/*
 user_guide_src/cilexer/pycilexer.egg-info/*
-/vendor/
 
-# IDE Files
-#-------------------------
+# --- IDE & éditeurs ---
 /nbproject/
 .idea/*
-
-## Sublime Text cache files
-*.tmlanguage.cache
-*.tmPreferences.cache
-*.stTheme.cache
+.vscode/
 *.sublime-workspace
 *.sublime-project
-/tests/tests/
-/tests/results/
+
+# --- Fichiers temporaires / sauvegardes ---
+*.bak
+*.tmp
+*.log
+
+# --- Node (si tu utilises npm pour JS/Tailwind) ---
+node_modules/
+
+# --- Certificats SSL locaux ---
+*.crt
+*.key
+
